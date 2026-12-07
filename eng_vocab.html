@@ -291,6 +291,7 @@
         <button class="tablinks" onclick="openTab(event, 'Date-20261204')">📅 12/4 (第49課)</button>
         <button class="tablinks" onclick="openTab(event, 'Date-20261205')">📅 12/5 (第50課)</button>
         <button class="tablinks" onclick="openTab(event, 'Date-20261206')">📅 12/6 (第51課)</button>
+        <button class="tablinks" onclick="openTab(event, 'Date-20261207')">📅 12/7 (第52課)</button>
     </div>
 </div>
 
@@ -5629,7 +5630,28 @@
         </div>
     </div>
 
-    <div id="QuizTab" class="tabcontent">
+    <div id="Date-20261207" class="tabcontent">
+    <h2>單字清單</h2>
+    <table>
+        <tr><th>單字</th><th>詞性</th><th>中文意思</th><th>例句 (Example)</th></tr>
+        <tr><td><strong class="word">test</strong><br><span style="color:#7f8c8d; font-size:0.9em;">[tɛst]</span></td><td>n. / v.</td><td>考試、測驗；測試</td><td>We have a spelling <strong>test</strong> today.（我們今天有拼字測驗。）</td></tr>
+        <tr><td><strong class="word">text</strong><br><span style="color:#7f8c8d; font-size:0.9em;">[tɛkst]</span></td><td>n. / v.</td><td>文字、簡訊；傳簡訊給</td><td>Please <strong>text</strong> me when you get home.（你到家時請傳簡訊給我。）</td></tr>
+    </table>
+    <div class="story" style="margin-top: 25px; padding: 20px; background-color: #fff9e6; border-left: 6px solid #f39c12; border-radius: 4px;">
+        <h3 style="margin-top: 0; color: #d35400;">📖 短文閱讀練習</h3>
+        <p style="line-height: 1.6; font-size: 1.1em; color: #444;">On Monday morning, Ben found a note on his desk. “Bring a spoon for the science <strong style="color: #d35400;">test</strong>,” it said. He looked in his bag. All he had was a fork. He sent his sister a <strong style="color: #d35400;">text</strong> before class. “Can I borrow your spoon?” A minute later, she came to his door with two spoons. One was metal and one was wood. “Which one do you need?” she asked. Ben took both. In class, his teacher put a cup of warm water on each table. The children put their spoons in the water and waited. Soon the metal handle felt warm, but the wooden handle still felt cool. Ben drew both spoons in his notebook. At lunch he gave them back to his sister. “Which one did you need?” she asked again. “Both,” said Ben. “With just one, I would have missed half the story.”</p>
+        <hr style="border: 0; border-top: 1px dashed #ccc; margin: 15px 0;">
+        <p style="margin-bottom: 0; font-size: 0.95em; color: #666; line-height: 1.5;"><strong>📖 中文翻譯參考：</strong><br>星期一早上，班在桌上發現一張紙條，上面寫著：「自然科測驗要帶湯匙。」他翻了翻書包，裡面只有一把叉子。他趁上課前傳簡訊給姊姊：「可以借我妳的湯匙嗎？」一分鐘後，姊姊拿著兩把湯匙來到教室門口，一把是金屬的，一把是木頭的。「你要哪一把？」她問。班兩把都拿了。上課時，老師在每桌放了一杯溫水。孩子們把湯匙放進水裡，等了一會兒。很快，金屬匙柄摸起來暖暖的，木匙柄卻還是涼涼的。班把兩把湯匙都畫進筆記本。午餐時，他把湯匙還給姊姊。「所以你需要哪一把？」她又問。「兩把都需要，」班說，「只有一把，我就只能看到一半的結果了。」</p>
+    </div>
+    <div class="analysis" style="margin-top: 25px; padding: 20px; background-color: #f4fdf8; border-left: 6px solid #2ecc71; border-radius: 4px;">
+        <h3 style="margin-top: 0; color: #27ae60;">🔍 字根字首字尾歸納</h3>
+        <p style="color: #444; line-height: 1.6;">這兩個字都是一個音節，中間的 e 都念短母音 [ɛ]。</p>
+        <h4 style="color: #2c3e50; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-top: 20px;">比較結尾的聲音：-st 和 -xt</h4>
+        <ul style="line-height: 1.6; color: #444;"><li><strong>test</strong>（測驗）：s 念 [s]，結尾連讀成 [st]。</li><li><strong>text</strong>（文字、簡訊）：x 念 [ks]，結尾連讀成 [kst]。先念 test，再在 [s] 前加上 [k]，就成了 text。</li></ul>
+    </div>
+</div>
+
+<div id="QuizTab" class="tabcontent">
         <h2>📝 綜合自我測驗</h2>
         <p>請先選擇要測驗的範圍，再選擇測驗模式！</p>
         
@@ -5687,6 +5709,7 @@
             <button id="scope-49-btn" onclick="toggleQuizScope(49)" style="padding: 6px 15px; font-size: 1em; background-color: #ecf0f1; color: #333; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; margin-right: 5px;">12/4 (第49課)</button>
             <button id="scope-50-btn" onclick="toggleQuizScope(50)" style="padding: 6px 15px; font-size: 1em; background-color: #ecf0f1; color: #333; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; margin-right: 5px;">12/5 (第50課)</button>
             <button id="scope-51-btn" onclick="toggleQuizScope(51)" style="padding: 6px 15px; font-size: 1em; background-color: #ecf0f1; color: #333; border: 1px solid #ccc; border-radius: 5px; cursor: pointer;">12/6 (第51課)</button>
+            <button id="scope-52-btn" onclick="toggleQuizScope(52)" style="padding: 6px 15px; font-size: 1em; background-color: #ecf0f1; color: #333; border: 1px solid #ccc; border-radius: 5px; cursor: pointer;">12/7 (第52課)</button>
             <div style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #ccc;">
                 <strong style="margin-right: 10px; color: #2980b9;">🏫 學校單字測驗範圍：</strong>
                 <button id="scope-103-btn" onclick="toggleQuizScope(103)" style="padding: 6px 15px; font-size: 1em; background-color: #ecf0f1; color: #333; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; margin-right: 5px;">🏫 學校 L3</button>
@@ -8076,7 +8099,7 @@
             }
 
             currentQuizScope = [];
-            [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 103, 104, 999].forEach(s => {
+            [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 103, 104, 999].forEach(s => {
                 const btn = document.getElementById('scope-' + s + '-btn');
                 if (btn) {
                     btn.style.backgroundColor = '#ecf0f1';
@@ -8260,6 +8283,8 @@
 
         // 測驗功能邏輯
         const wordList = [
+        { en: "test", pos: "n. / v.", zh: "考試、測驗；測試", lesson: 52 },
+        { en: "text", pos: "n. / v.", zh: "文字、簡訊；傳簡訊給", lesson: 52 },
             { en: "computer", pos: "n.", zh: "電腦", lesson: 1 }, { en: "complain", pos: "v.", zh: "抱怨", lesson: 1 },
             { en: "command", pos: "v./n.", zh: "命令、指揮", lesson: 1 }, { en: "comment", pos: "n./v.", zh: "評論、註解", lesson: 1 },
             { en: "complete", pos: "v./adj.", zh: "完成、完整的", lesson: 1 }, { en: "compare", pos: "v.", zh: "比較", lesson: 1 },
@@ -8677,10 +8702,10 @@
         function toggleQuizScope(scope) {
             customQuizPool = null;
             if (scope === 'all') {
-                if (currentQuizScope.length === 51) {
+                if (currentQuizScope.length === 52) {
                     currentQuizScope = [];
                 } else {
-                    currentQuizScope = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51];
+                    currentQuizScope = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52];
                 }
             } else {
                 if (currentQuizScope.includes(scope)) {
@@ -8691,7 +8716,7 @@
             }
             
             // 更新按鈕樣式
-            const isAll = (currentQuizScope.length === 51);
+            const isAll = (currentQuizScope.length === 52);
             let btnAll = document.getElementById('scope-all-btn');
             if (btnAll) {
                 if (isAll) {
@@ -8705,7 +8730,7 @@
                 }
             }
 
-            [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 103, 104, 999].forEach(s => {
+            [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 103, 104, 999].forEach(s => {
                 let btn = document.getElementById('scope-' + s + '-btn');
                 if (btn) {
                     if (currentQuizScope.includes(s)) {
