@@ -5716,6 +5716,7 @@
         <div style="margin-bottom: 20px;">
             <strong style="margin-right: 10px; color: #2c3e50;">⚙️ 測驗模式：</strong>
             <button id="mode-mc-btn" onclick="setQuizMode('mc')" style="padding: 10px 20px; font-size: 1.1em; background-color: #34495e; color: white; border: none; border-radius: 5px; cursor: pointer;">🔠 選擇題模式</button>
+            <button id="mode-cloze-btn" onclick="setQuizMode('cloze')" style="padding: 10px 20px; font-size: 1.1em; background-color: #bdc3c7; color: white; border: none; border-radius: 5px; cursor: pointer;">例句填空（四選一）</button>
             <button id="mode-dict-btn" onclick="setQuizMode('dict')" style="padding: 10px 20px; font-size: 1.1em; background-color: #bdc3c7; color: #333; border: none; border-radius: 5px; cursor: pointer;">🎧 聽寫模式</button>
             <button id="mode-spell-btn" onclick="setQuizMode('spell')" style="padding: 10px 20px; font-size: 1.1em; background-color: #bdc3c7; color: #333; border: none; border-radius: 5px; cursor: pointer;">✍️ 中翻英拼寫</button>
             <button id="mode-mix-btn" onclick="setQuizMode('mix')" style="padding: 10px 20px; font-size: 1.1em; background-color: #bdc3c7; color: #333; border: none; border-radius: 5px; cursor: pointer;">🌪️ 綜合隨機測驗</button>
@@ -8762,7 +8763,7 @@
             currentQuizMode = mode;
             
             // 更新按鈕樣式
-            const modes = ['mc', 'dict', 'spell', 'mix'];
+            const modes = ['cloze', 'mc', 'dict', 'spell', 'mix'];
             modes.forEach(m => {
                 let btn = document.getElementById('mode-' + m + '-btn');
                 if (btn) {
@@ -8832,6 +8833,13 @@
                     if (filteredList.length === 0) {
                         alert(currentQuizScope.length && isPhraseQuiz() ? "所選課次尚無片語動詞。" : "請至少選擇一個測驗範圍喔！");
                         return;
+                    }
+                    if (currentQuizMode === 'cloze') {
+                        filteredList = filteredList.filter(clozeExample);
+                        if (!filteredList.length) {
+                            alert('所選範圍目前沒有可用的填空例句。');
+                            return;
+                        }
                     }
                     if (isRandom10) {
                         filteredList.sort(() => Math.random() - 0.5);
@@ -8921,9 +8929,18 @@
             let activeMode = currentQuizMode;
             if (activeMode === 'mix') {
                 const possibleModes = ['mc', 'dict', 'spell'];
+                if (clozeExample(currentQuestion)) possibleModes.push('cloze');
                 activeMode = possibleModes[Math.floor(Math.random() * possibleModes.length)];
             }
             
+            if (activeMode === 'cloze') {
+                const example = clozeExample(currentQuestion);
+                if (example) {
+                    showClozeQuestion(example);
+                    return;
+                }
+                activeMode = 'mc';
+            }
             if (activeMode === 'mc') {
                 // 決定是英翻中還是中翻英 (50% 機率)
                 const isEnToZh = Math.random() > 0.5;
@@ -8960,8 +8977,53 @@
             return pos ? `${wordObj.en} (${pos})` : wordObj.en;
         }
 
+        const phraseClozeQuestions = {
+            'try out': 'I’d like to ______ these headphones first.',
+            'hook up': 'Which cable do I need to ______ the printer to my laptop?',
+            'call up': 'I’ll ______ the store and ask to speak to the manager.',
+            'look into': 'The team will ______ the complaint to find out what happened.',
+            'sort out': 'Can you help me ______ this billing problem so I pay the right amount?',
+            'pick up': 'Your order is ready. Show your receipt to ______ the package.'
+        };
+
+        function clozeExample(item) {
+            if (item.pos === 'phr. v.' && phraseClozeQuestions[item.en]) {
+                return { prompt: phraseClozeQuestions[item.en], answer: item.en };
+            }
+            const examples = getVocabExampleCache()[item.en.toLowerCase()];
+            if (!item.exampleHtml && !examples) return null;
+            const holder = document.createElement('div');
+            holder.innerHTML = getMistakeExampleInfo(item).html;
+            holder.querySelectorAll('button').forEach(button => button.remove());
+            const sentence = holder.textContent.split(/[(（\u3400-\u9fff]/)[0].trim();
+            const target = holder.querySelector('strong')?.textContent.trim() || item.en;
+            const start = sentence.toLowerCase().indexOf(target.toLowerCase());
+            if (!target || start < 0) return null;
+            return { prompt: sentence.slice(0, start) + '______' + sentence.slice(start + target.length),
+                answer: sentence.slice(start, start + target.length) };
+        }
+
+        function showClozeQuestion(example) {
+            document.getElementById('quiz-question').innerText = example.prompt;
+            let choices;
+            if (currentQuestion.en === 'try out' && currentQuestion.pos === 'phr. v.') {
+                choices = ['look into', 'try out', 'pick up', 'sort out'];
+            } else {
+                const pool = currentQuestion.pos === 'phr. v.' ? phraseQuizItems : wordList;
+                const candidates = pool.filter(item => item.en !== currentQuestion.en &&
+                    item.en.toLowerCase() !== example.answer.toLowerCase());
+                const preferred = candidates.filter(item => item.pos === currentQuestion.pos);
+                const shuffled = list => [...list].sort(() => Math.random() - 0.5);
+                const alternatives = [...new Set([...shuffled(preferred), ...shuffled(candidates)].map(item => item.en))];
+                choices = shuffled([example.answer, ...alternatives.slice(0, 3)]);
+            }
+            choices.forEach((answer, index) => {
+                const option = answer === example.answer ? currentQuestion : { en: answer };
+                addChoiceButton(option, 'ABCD'[index] + '. ' + answer);
+            });
+        }
+
         function generateMultipleChoice(isEnToZh) {
-            const optionsContainer = document.getElementById('quiz-options');
             let options = [currentQuestion];
             
             // 依據選擇的範圍過濾單字
@@ -8976,28 +9038,30 @@
             }
             options.sort(() => Math.random() - 0.5);
 
-            options.forEach(opt => {
-                let btn = document.createElement('button');
-                btn.style.padding = "15px";
-                btn.style.fontSize = "1.2em";
-                btn.style.border = "1px solid #ccc";
-                btn.style.borderRadius = "8px";
-                btn.style.backgroundColor = "#f9f9f9";
-                btn.style.cursor = "pointer";
-                btn.style.textAlign = "left";
-                btn.style.transition = "background-color 0.2s";
-                
-                btn.dataset.en = opt.en;
-                btn.innerText = isEnToZh ? formatZhWithPos(opt) : formatEnWithPos(opt);
-                
-                btn.onmouseover = function() { if (!this.disabled) this.style.backgroundColor = "#e0e0e0"; };
-                btn.onmouseout = function() { if (!this.disabled) this.style.backgroundColor = "#f9f9f9"; };
-                
-                btn.onclick = function() {
-                    checkAnswer(opt, currentQuestion, this);
-                };
-                optionsContainer.appendChild(btn);
-            });
+            options.forEach(opt => addChoiceButton(opt, isEnToZh ? formatZhWithPos(opt) : formatEnWithPos(opt)));
+        }
+
+        function addChoiceButton(opt, label) {
+            let btn = document.createElement('button');
+            btn.style.padding = "15px";
+            btn.style.fontSize = "1.2em";
+            btn.style.border = "1px solid #ccc";
+            btn.style.borderRadius = "8px";
+            btn.style.backgroundColor = "#f9f9f9";
+            btn.style.cursor = "pointer";
+            btn.style.textAlign = "left";
+            btn.style.transition = "background-color 0.2s";
+            
+            btn.dataset.en = opt.en;
+            btn.innerText = label;
+            
+            btn.onmouseover = function() { if (!this.disabled) this.style.backgroundColor = "#e0e0e0"; };
+            btn.onmouseout = function() { if (!this.disabled) this.style.backgroundColor = "#f9f9f9"; };
+            
+            btn.onclick = function() {
+                checkAnswer(opt, currentQuestion, this);
+            };
+            document.getElementById('quiz-options').appendChild(btn);
         }
 
         let selectedChineseOpt = null;
