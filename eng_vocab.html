@@ -350,7 +350,7 @@
         </div>
 
         <h4>片語動詞與例句</h4>
-        <table aria-label="9/18 片語與例句">
+        <table class="phrasal-verbs" aria-label="9/18 片語與例句">
             <thead><tr><th>片語</th><th>中文意思</th><th>例句</th></tr></thead>
             <tbody>
                 <tr><td>try out</td><td>試用、試試看</td><td><span class="phrase-example">I’m trying out a new keyboard.</span><br>我正在試用一個新鍵盤。</td></tr>
@@ -6278,7 +6278,7 @@
             });
             
             // 為例句加上發音按鈕
-            var exampleTds = document.querySelectorAll('table:not(#mistakes-table):not(#imported-list-table) tbody tr td:nth-child(4), .phrase-example');
+            var exampleTds = document.querySelectorAll('table:not(#mistakes-table):not(#imported-list-table) tbody tr td:nth-child(4), .phrase-example, .phrasal-verbs tbody td:first-child');
             exampleTds.forEach(function(td) {
                 var fullText = td.innerText;
                 var englishText = fullText.split('(')[0].trim();
@@ -6286,7 +6286,7 @@
                     var btn = document.createElement('button');
                     btn.className = 'speak-btn';
                     btn.innerHTML = '🔊';
-                    btn.title = '聆聽例句發音 (女聲)';
+                    btn.title = td.matches('.phrasal-verbs tbody td:first-child') ? '朗讀片語 ' + englishText : '聆聽例句發音 (女聲)';
                     btn.onclick = function() {
                         if (!('speechSynthesis' in window)) {
                             alert('您的瀏覽器不支援語音發音功能。');
