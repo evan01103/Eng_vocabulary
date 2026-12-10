@@ -355,14 +355,14 @@
         <table aria-label="9/18 片語與例句">
             <thead><tr><th>片語</th><th>中文意思</th><th>例句</th></tr></thead>
             <tbody>
-                <tr><td>have to complain</td><td>不得不抱怨、反映問題</td><td>We had to complain about the noise.<br>我們不得不反映噪音問題。</td></tr>
-                <tr><td>give a command to someone</td><td>向某人下達指令</td><td>The captain gave a command to the crew.<br>船長向船員下達指令。</td></tr>
-                <tr><td>fix the problem</td><td>解決問題</td><td>Can you fix the problem before lunch?<br>你能在午餐前解決這個問題嗎？</td></tr>
-                <tr><td>in one minute</td><td>文中指在一分鐘內，也可指一分鐘後</td><td>She finished the puzzle in one minute.<br>她在一分鐘內完成了拼圖。</td></tr>
-                <tr><td>leave a comment on something</td><td>在某處留下留言或註記</td><td>I left a comment on your post.<br>我在你的貼文下留了言。</td></tr>
-                <tr><td>give someone a complete refund for something</td><td>把某筆費用全額退還給某人</td><td>The airline gave us a complete refund for our tickets.<br>航空公司全額退還了我們的機票費用。</td></tr>
-                <tr><td>minus the tax</td><td>扣除稅金</td><td>We received $100 minus the tax.<br>我們收到 100 美元扣除稅金後的金額。</td></tr>
-                <tr><td>compare A to B</td><td>把 A 和 B 比較</td><td>I compared this hotel to two others before booking.<br>我訂房前把這家飯店和另外兩家比較了一下。</td></tr>
+                <tr><td>have to complain</td><td>不得不抱怨、反映問題</td><td><span class="phrase-example">We had to complain about the noise.</span><br>我們不得不反映噪音問題。</td></tr>
+                <tr><td>give a command to someone</td><td>向某人下達指令</td><td><span class="phrase-example">The captain gave a command to the crew.</span><br>船長向船員下達指令。</td></tr>
+                <tr><td>fix the problem</td><td>解決問題</td><td><span class="phrase-example">Can you fix the problem before lunch?</span><br>你能在午餐前解決這個問題嗎？</td></tr>
+                <tr><td>in one minute</td><td>文中指在一分鐘內，也可指一分鐘後</td><td><span class="phrase-example">She finished the puzzle in one minute.</span><br>她在一分鐘內完成了拼圖。</td></tr>
+                <tr><td>leave a comment on something</td><td>在某處留下留言或註記</td><td><span class="phrase-example">I left a comment on your post.</span><br>我在你的貼文下留了言。</td></tr>
+                <tr><td>give someone a complete refund for something</td><td>把某筆費用全額退還給某人</td><td><span class="phrase-example">The airline gave us a complete refund for our tickets.</span><br>航空公司全額退還了我們的機票費用。</td></tr>
+                <tr><td>minus the tax</td><td>扣除稅金</td><td><span class="phrase-example">We received $100 minus the tax.</span><br>我們收到 100 美元扣除稅金後的金額。</td></tr>
+                <tr><td>compare A to B</td><td>把 A 和 B 比較</td><td><span class="phrase-example">I compared this hotel to two others before booking.</span><br>我訂房前把這家飯店和另外兩家比較了一下。</td></tr>
             </tbody>
         </table>
 
@@ -6329,7 +6329,7 @@
             });
             
             // 為例句加上發音按鈕
-            var exampleTds = document.querySelectorAll('table:not(#mistakes-table):not(#imported-list-table) tbody tr td:nth-child(4)');
+            var exampleTds = document.querySelectorAll('table:not(#mistakes-table):not(#imported-list-table) tbody tr td:nth-child(4), .phrase-example');
             exampleTds.forEach(function(td) {
                 var fullText = td.innerText;
                 var englishText = fullText.split('(')[0].trim();
