@@ -5644,13 +5644,16 @@
 
     <div id="QuizTab" class="tabcontent">
         <h2>📝 綜合自我測驗</h2>
-        <p>請先選擇要測驗的範圍，再選擇測驗模式！</p>
+        <fieldset style="margin-bottom: 15px;">
+            <legend>測驗內容</legend>
+            <label><input type="radio" name="quiz-content" value="words" checked onchange="resetQuizUI()"> 單字</label>
+            <label><input type="radio" name="quiz-content" value="phrases" onchange="resetQuizUI()"> 片語動詞</label>
+        </fieldset>
         
         <div style="margin-bottom: 15px;">
             <strong style="margin-right: 10px; color: #2c3e50;">📚 測驗範圍 (可複選)：</strong>
             <button id="scope-all-btn" onclick="toggleQuizScope('all')" style="padding: 6px 15px; font-size: 1em; background-color: #ecf0f1; color: #333; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; margin-right: 5px;">全選</button>
             <button id="scope-1-btn" onclick="toggleQuizScope(1)" style="padding: 6px 15px; font-size: 1em; background-color: #ecf0f1; color: #333; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; margin-right: 5px;">9/18 (第1課)</button>
-            <button id="scope-phrases-btn" onclick="toggleQuizScope('phrases')" style="padding: 6px 15px; font-size: 1em; background-color: #ecf0f1; color: #333; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; margin-right: 5px;">片語動詞</button>
             <button id="scope-2-btn" onclick="toggleQuizScope(2)" style="padding: 6px 15px; font-size: 1em; background-color: #ecf0f1; color: #333; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; margin-right: 5px;">9/19 (第2課)</button>
             <button id="scope-3-btn" onclick="toggleQuizScope(3)" style="padding: 6px 15px; font-size: 1em; background-color: #ecf0f1; color: #333; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; margin-right: 5px;">9/20 (第3課)</button>
             <button id="scope-4-btn" onclick="toggleQuizScope(4)" style="padding: 6px 15px; font-size: 1em; background-color: #ecf0f1; color: #333; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; margin-right: 5px;">9/21 (第4課)</button>
@@ -8090,7 +8093,7 @@
             }
 
             currentQuizScope = [];
-            [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 'phrases', 103, 104, 999].forEach(s => {
+            [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 103, 104, 999].forEach(s => {
                 const btn = document.getElementById('scope-' + s + '-btn');
                 if (btn) {
                     btn.style.backgroundColor = '#ecf0f1';
@@ -8688,7 +8691,7 @@
         let wrongWords = [];
         let isQuizActive = false;
         
-        const standardQuizScopes = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 'phrases'];
+        const standardQuizScopes = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51];
         const phraseQuizItems = Array.from(document.querySelectorAll('.phrasal-verbs tbody tr'), row => ({
             en: row.cells[0].firstChild.textContent.trim(),
             zh: row.cells[1].textContent.trim(),
@@ -8696,12 +8699,13 @@
             lesson: Number(row.closest('table').dataset.lesson)
         }));
 
+        function isPhraseQuiz() {
+            return document.querySelector('input[name="quiz-content"]:checked').value === 'phrases';
+        }
+
         function selectedQuizItems() {
-            const words = wordList.filter(w => currentQuizScope.includes(w.lesson));
-            const phrases = phraseQuizItems.filter(item =>
-                currentQuizScope.includes('phrases') || currentQuizScope.includes(item.lesson)
-            );
-            return words.concat(phrases);
+            const items = isPhraseQuiz() ? phraseQuizItems : wordList;
+            return items.filter(item => currentQuizScope.includes(item.lesson));
         }
 
         function toggleQuizScope(scope) {
@@ -8735,7 +8739,7 @@
                 }
             }
 
-            [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 'phrases', 103, 104, 999].forEach(s => {
+            [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 103, 104, 999].forEach(s => {
                 let btn = document.getElementById('scope-' + s + '-btn');
                 if (btn) {
                     if (currentQuizScope.includes(s)) {
@@ -8819,14 +8823,14 @@
                     quizQueue = [...wrongWords];
                 } else {
                     let filteredList = selectedQuizItems();
-                    if (currentQuizScope.includes(999) && Array.isArray(importedWordList)) {
+                    if (!isPhraseQuiz() && currentQuizScope.includes(999) && Array.isArray(importedWordList)) {
                         filteredList = filteredList.concat(importedWordList);
                     }
                     if (filteredList.length === 0 && customQuizPool && customQuizPool.length > 0) {
                         filteredList = [...customQuizPool];
                     }
                     if (filteredList.length === 0) {
-                        alert("請至少選擇一個測驗範圍喔！");
+                        alert(currentQuizScope.length && isPhraseQuiz() ? "所選課次尚無片語動詞。" : "請至少選擇一個測驗範圍喔！");
                         return;
                     }
                     if (isRandom10) {
