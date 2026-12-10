@@ -8698,7 +8698,10 @@
 
         function selectedQuizItems() {
             const words = wordList.filter(w => currentQuizScope.includes(w.lesson));
-            return currentQuizScope.includes('phrases') ? words.concat(phraseQuizItems) : words;
+            const phrases = phraseQuizItems.filter(item =>
+                currentQuizScope.includes('phrases') || currentQuizScope.includes(item.lesson)
+            );
+            return words.concat(phrases);
         }
 
         function toggleQuizScope(scope) {
