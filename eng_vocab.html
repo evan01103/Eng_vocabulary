@@ -7771,10 +7771,10 @@
             return { en: enWord.trim(), pos: '', zh: '（自訂或舊課次單字）', lesson: 1 };
         }
 
-        function saveLocalMistakeState() {
+        function saveLocalMistakeState(renderTable = true) {
             localStorage.setItem('eng_vocab_mistakes', JSON.stringify(globalMistakes));
             localStorage.setItem('eng_vocab_mistakes_meta', JSON.stringify(mistakeMeta));
-            renderMistakesTable();
+            if (renderTable) renderMistakesTable();
         }
 
         function loadGlobalMistakes() {
@@ -8091,9 +8091,10 @@
             const ghPromise = pushGitHubMistakesPayload(fullPayload);
 
             const [kvRes, ntfyRes, ghRes] = await Promise.all([kvPromise, ntfyPromise, ghPromise]);
+            if (fullPayload.v !== mistakeMeta.v) return;
             if ((kvRes && kvRes.ok) || (ntfyRes && ntfyRes.ok) || (ghRes && ghRes.ok)) {
                 mistakeMeta.dirty = false;
-                saveLocalMistakeState();
+                saveLocalMistakeState(false);
                 updateCloudStatusUI(`🟢 已自動同步 (版本 v${mistakeMeta.v} · ${formatSyncTime()} · 共 ${globalMistakes.length} 題)`, '#27ae60');
                 if (window._showForcePushAlert) {
                     window._showForcePushAlert = false;
@@ -8102,6 +8103,12 @@
             } else {
                 updateCloudStatusUI('⚪ 已儲存於本機（待網路連線後自動同步）', '#7f8c8d');
             }
+        }
+
+        function canApplyAutomaticMistakeSnapshot(cloudData) {
+            if (mistakeMeta.dirty || !Array.isArray(cloudData?.w)) return false;
+            const version = Number(cloudData.v ?? 1);
+            return Number.isSafeInteger(version) && version > Number(mistakeMeta.v || 0);
         }
 
         function applyCloudSnapshot(cloudData) {
@@ -8173,21 +8180,13 @@
             try {
                 const latestCloud = await fetchAllCloudPayloads();
                 if (latestCloud) {
-                    const cloudV = latestCloud.v || 1;
-                    const localV = mistakeMeta.v || 0;
-
                     if (mistakeMeta.dirty) {
                         await pushMistakesToCloud();
-                    } else if (cloudV > localV || localV === 0) {
+                    } else if (canApplyAutomaticMistakeSnapshot(latestCloud)) {
                         applyCloudSnapshot(latestCloud);
                         updateCloudStatusUI(`🟢 已自動同步 (版本 v${mistakeMeta.v} · ${formatSyncTime()} · 共 ${globalMistakes.length} 題)`, '#27ae60');
                     } else {
-                        const cloudWordsLower = (latestCloud.w || []).map(w => w.toLowerCase()).sort().join(',');
-                        const localWordsLower = globalMistakes.map(w => w.en.toLowerCase()).sort().join(',');
-                        if (cloudWordsLower !== localWordsLower) {
-                            applyCloudSnapshot(latestCloud);
-                        }
-                        updateCloudStatusUI(`🟢 已自動同步 (版本 v${mistakeMeta.v} · ${formatSyncTime()} · 共 ${globalMistakes.length} 題)`, '#27ae60');
+                        updateCloudStatusUI(`🟢 已保留本機錯題 (版本 v${mistakeMeta.v} · 共 ${globalMistakes.length} 題)`, '#27ae60');
                     }
                 } else {
                     updateCloudStatusUI(`🟢 本機錯題記錄 (${formatSyncTime()} · 共 ${globalMistakes.length} 題)`, '#27ae60');
@@ -8212,7 +8211,8 @@
                         const evt = JSON.parse(e.data);
                         if (evt && evt.message) {
                             const msgObj = JSON.parse(evt.message);
-                            if (msgObj && msgObj.type === 'eng_vocab_sync_v2' && msgObj.clientId !== CLIENT_INSTANCE_ID) {
+                            if (msgObj && msgObj.type === 'eng_vocab_sync_v2' && msgObj.clientId !== CLIENT_INSTANCE_ID &&
+                                canApplyAutomaticMistakeSnapshot(msgObj)) {
                                 applyCloudSnapshot(msgObj);
                                 updateCloudStatusUI(`🟢 已即時同步更新 (版本 v${mistakeMeta.v} · ${formatSyncTime()} · 共 ${globalMistakes.length} 題)`, '#27ae60');
                             }
@@ -8566,14 +8566,13 @@
             const tbody = document.querySelector('#mistakes-table tbody');
             const msg = document.getElementById('no-mistake-msg');
             const table = document.getElementById('mistakes-table');
-            const selectAllCb = document.getElementById('select-all-mistakes');
             
             if (!tbody) return;
+            const checkedWords = new Set(
+                Array.from(tbody.querySelectorAll('.mistake-checkbox:checked'), cb => cb.value.toLowerCase())
+            );
             tbody.innerHTML = '';
-            if (selectAllCb) selectAllCb.checked = false;
             const quickBar = document.getElementById('mistake-quick-select-bar');
-            const quizSelBtn = document.getElementById('quiz-selected-mistakes-btn');
-            if (quizSelBtn) quizSelBtn.innerText = '🎯 測驗勾選單字 (0)';
             
             if (globalMistakes.length === 0) {
                 if (quickBar) {
@@ -8614,6 +8613,8 @@
                     cb.type = 'checkbox';
                     cb.className = 'mistake-checkbox';
                     cb.value = w.en;
+                    cb.checked = checkedWords.has(w.en.toLowerCase());
+                    if (cb.checked) tr.style.backgroundColor = '#fff9e6';
                     cb.style.cssText = 'width: 18px; height: 18px; cursor: pointer;';
                     cb.dataset.lesson = w.lesson || 1;
                     cb.onchange = function() {
@@ -8701,6 +8702,7 @@
                     tbody.appendChild(tr);
                 });
             }
+            updateSelectAllCheckboxState();
         }
 
         // 匯入單字清單邏輯（支援貼上文字、上傳 .txt/.csv、勾選測驗、加入錯題本、跨裝置即時同步）
